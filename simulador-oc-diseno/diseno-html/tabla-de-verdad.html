@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>4.A Tabla de verdad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nav-link{color:#C9C8C1;text-decoration:none}
+.nav-link:hover{color:#FFFFFF;background:#24262D}
+.card:hover{border-color:#1D4ED8}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{text-align:left;font-weight:600;color:#575A62;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-bottom:1px solid #DCDAD3;background:#F8F7F4;white-space:nowrap}
+table.t td{padding:9px 12px;border-bottom:1px solid #ECEAE4;vertical-align:top}
+table.t tr.hl td{background:#E7EDFB}
+table.t td.num,table.t th.num{text-align:center}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+</style>
+
+</head>
+<body>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F3F2EE;color:#16171B;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif">
+<nav aria-label="Temas del simulador" style="flex:1 1 264px;background:#16171B;color:#E9E8E3;padding:28px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F4F3EF;padding:0 8px"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#1D4ED8"></rect><rect x="8" y="10" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect><rect x="21" y="10" width="7" height="7" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></rect><rect x="8" y="20" width="7" height="7" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></rect><rect x="21" y="20" width="7" height="7" rx="1.5" fill="#F4B26B"></rect></svg><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:600;letter-spacing:-0.01em">Simulador OC</span><span style="font-size:12px;color:#A3A39C">Curso 0964 · paso a paso</span></span></a>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A3A39C;padding:0 12px 8px">Temas</span>
+<a href="index.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5V14H10V10H6v4H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>Todos los ejercicios</a><a href="decimal-a-base.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">01</span><span style="flex:1">Sistemas numéricos</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a><a href="suma-resta-signo.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">02</span><span style="flex:1">Complementos y signo</span><span class="mono" style="font-size:11px;color:#8E8E87">3</span></a><a href="suma-bcd.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">03</span><span style="flex:1">Códigos binarios</span><span class="mono" style="font-size:11px;color:#8E8E87">5</span></a><a href="tabla-de-verdad.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;background:#2B2D35;color:#FFFFFF;"><span class="mono" style="font-size:12px;color:#8DB0FF">04</span><span style="flex:1">Lógica y Boole</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a><div style="display:flex;flex-direction:column;gap:2px;padding:4px 0 8px"><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#FFFFFF" aria-current="page"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;background:#F4B26B;flex:none"></span>Tabla de verdad</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>Simplificación algebraica</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>De Morgan, F' y dual</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>Solo NAND / solo NOR</a></div><a href="mapa-karnaugh.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">05</span><span style="flex:1">Canónicas y Karnaugh</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a>
+</div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;padding:32px clamp(16px,4vw,48px) 96px;box-sizing:border-box">
+<div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+<nav aria-label="Ruta" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#575A62">
+<a href="index.html" style="color:#575A62">Inicio</a><span aria-hidden="true">/</span><span>Lógica y Boole</span><span aria-hidden="true">/</span><span style="color:#16171B;font-weight:500">Tabla de verdad</span>
+</nav>
+<header style="display:flex;flex-direction:column;gap:10px">
+<span class="mono" style="font-size:12px;letter-spacing:.06em;color:#575A62">4.A · LÓGICA Y BOOLE · DÍA 3</span>
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">Tabla de verdad desde una expresión</h1>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3F4249;max-width:680px;text-wrap:pretty">Escribe una función booleana y el simulador la descompone en subexpresiones, evalúa las 2ⁿ combinaciones y lee sus formas canónicas.</p>
+</header>
+<section aria-labelledby="datos" style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:20px">
+<h2 id="datos" style="margin:0;font-size:15px;font-weight:600">Datos del ejercicio</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start">
+<div style="grid-column:1 / -1"><div style="display:flex;flex-direction:column;gap:6px">
+<label for="expr" style="font-size:13px;font-weight:600">Expresión F</label>
+<input id="expr" value="((X' + Y) ⊕ (Y · Z'))'" style="height:44px;border:1px solid #C9C7BF;border-radius:8px;padding:0 12px;font-size:16px;font-family:'JetBrains Mono',ui-monospace,monospace;background:#FFFFFF;color:#16171B;box-sizing:border-box;width:100%">
+
+</div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;font-weight:600">Operadores</span>
+<div role="group" aria-label="Insertar operador" style="display:flex;flex-wrap:wrap;gap:6px">
+<button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">'</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">·</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">+</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">⊕</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">(</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">)</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">⊙ XNOR</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">↑ NAND</button><button type="button" class="mono" style="height:40px;min-width:44px;padding:0 12px;border:1px solid #C9C7BF;border-radius:8px;background:#F8F7F4;font-size:15px;color:#16171B;cursor:pointer">↓ NOR</button>
+</div>
+<span style="font-size:12px;color:#575A62">Variables detectadas: X, Y, Z · 3 variables → 2³ = 8 filas</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<button type="button" style="height:44px;padding:0 20px;border:0;border-radius:8px;background:#1D4ED8;color:#FFFFFF;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">Resolver paso a paso</button>
+<button type="button" style="height:44px;padding:0 18px;border:1px solid #C9C7BF;border-radius:8px;background:#FFFFFF;color:#16171B;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer">Limpiar</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:16px;border-top:1px solid #ECEAE4">
+<span style="font-size:13px;color:#575A62;margin-right:4px">Ejemplos de la tarea:</span>
+<button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">((X'+Y) ⊕ YZ')'</button><button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">(A ⊕ B)(C + D') + A'CD</button><button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">A'B + BC' + AC</button>
+</div>
+</section>
+<section aria-labelledby="resp" style="background:#16171B;color:#F4F3EF;border-radius:14px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 420px">
+<h2 id="resp" style="margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A3A39C">Respuesta</h2>
+<div class="mono" style="font-size:26px;line-height:1.35;font-weight:500;overflow-wrap:anywhere">F = Σm(2, 4, 5, 6) = ΠM(0, 1, 3, 7)<br>F<sub style="font-size:.55em">mín</sub> = XY' + YZ'</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-size:12.5px;padding:5px 10px;border-radius:999px;background:#2B2D35;color:#E9E8E3">8 filas</span><span style="font-size:12.5px;padding:5px 10px;border-radius:999px;background:#2B2D35;color:#E9E8E3">4 unos</span><span style="font-size:12.5px;padding:5px 10px;border-radius:999px;background:#2B2D35;color:#E9E8E3">4 ceros</span></div>
+</div>
+<button type="button" style="height:44px;padding:0 18px;border:1px solid #4A4C55;border-radius:8px;background:transparent;color:#F4F3EF;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>Copiar procedimiento</button>
+</section>
+<section aria-labelledby="proc" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+<h2 id="proc" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600">Procedimiento</h2>
+<span style="font-size:13px;color:#575A62">4 pasos</span>
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">01</span>
+<div aria-hidden="true" style="flex:1;width:2px;background:#DCDAD3;margin-top:8px"></div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Orden de evaluación</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · Primero paréntesis internos, luego NOT, AND, OR</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#3F4249;text-wrap:pretty">La expresión se separa en subexpresiones. Cada una será una columna de la tabla.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><div style="display:flex;align-items:center;gap:10px;border:1px solid #DCDAD3;border-radius:10px;padding:10px 14px"><span class="mono" style="font-size:13px;font-weight:600;color:#1D4ED8;background:#E7EDFB;border-radius:6px;padding:3px 8px">P</span><span class="mono" style="font-size:15px">X' + Y</span></div><div style="display:flex;align-items:center;gap:10px;border:1px solid #DCDAD3;border-radius:10px;padding:10px 14px"><span class="mono" style="font-size:13px;font-weight:600;color:#1D4ED8;background:#E7EDFB;border-radius:6px;padding:3px 8px">Q</span><span class="mono" style="font-size:15px">Y · Z'</span></div><div style="display:flex;align-items:center;gap:10px;border:1px solid #DCDAD3;border-radius:10px;padding:10px 14px"><span class="mono" style="font-size:13px;font-weight:600;color:#1D4ED8;background:#E7EDFB;border-radius:6px;padding:3px 8px">R</span><span class="mono" style="font-size:15px">P ⊕ Q</span></div><div style="display:flex;align-items:center;gap:10px;border:1px solid #DCDAD3;border-radius:10px;padding:10px 14px"><span class="mono" style="font-size:13px;font-weight:600;color:#1D4ED8;background:#E7EDFB;border-radius:6px;padding:3px 8px">F</span><span class="mono" style="font-size:15px">R'</span></div></div>
+</div>
+</li><li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">02</span>
+<div aria-hidden="true" style="flex:1;width:2px;background:#DCDAD3;margin-top:8px"></div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Tabla de verdad con columnas intermedias</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · n variables → 2ⁿ filas en orden binario</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#3F4249;text-wrap:pretty">Las filas resaltadas son las que hacen F = 1.</p>
+<div style="overflow-x:auto;border:1px solid #ECEAE4;border-radius:10px"><table class="t" style="min-width:720px"><thead><tr><th class="num">#</th><th class="num">X</th><th class="num">Y</th><th class="num">Z</th><th class="num">X'</th><th class="num">P = X'+Y</th><th class="num">Z'</th><th class="num">Q = YZ'</th><th class="num">R = P⊕Q</th><th class="num">F = R'</th></tr></thead><tbody><tr><td class="mono num" style="color:#575A62">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num" style="font-weight:700;color:#16171B">0</td></tr><tr><td class="mono num" style="color:#575A62">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num" style="font-weight:700;color:#16171B">0</td></tr><tr class="hl"><td class="mono num" style="color:#575A62">2</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num" style="font-weight:700;color:#1D4ED8">1</td></tr><tr><td class="mono num" style="color:#575A62">3</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num" style="font-weight:700;color:#16171B">0</td></tr><tr class="hl"><td class="mono num" style="color:#575A62">4</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num" style="font-weight:700;color:#1D4ED8">1</td></tr><tr class="hl"><td class="mono num" style="color:#575A62">5</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num" style="font-weight:700;color:#1D4ED8">1</td></tr><tr class="hl"><td class="mono num" style="color:#575A62">6</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num" style="font-weight:700;color:#1D4ED8">1</td></tr><tr><td class="mono num" style="color:#575A62">7</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num">0</td><td class="mono num">0</td><td class="mono num">1</td><td class="mono num" style="font-weight:700;color:#16171B">0</td></tr></tbody></table></div>
+</div>
+</li><li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">03</span>
+<div aria-hidden="true" style="flex:1;width:2px;background:#DCDAD3;margin-top:8px"></div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Leer formas canónicas</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · Variable en 0 → negada en el minitérmino</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#3F4249;text-wrap:pretty">Cada fila con F = 1 da un minitérmino; los índices restantes son los maxitérminos.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px"><div style="border:1px solid #DCDAD3;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:13px;color:#575A62">m₂ · 010</span><span class="mono" style="font-size:16px;font-weight:500">X'·Y·Z'</span></div><div style="border:1px solid #DCDAD3;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:13px;color:#575A62">m₄ · 100</span><span class="mono" style="font-size:16px;font-weight:500">X·Y'·Z'</span></div><div style="border:1px solid #DCDAD3;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:13px;color:#575A62">m₅ · 101</span><span class="mono" style="font-size:16px;font-weight:500">X·Y'·Z</span></div><div style="border:1px solid #DCDAD3;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px"><span class="mono" style="font-size:13px;color:#575A62">m₆ · 110</span><span class="mono" style="font-size:16px;font-weight:500">X·Y·Z'</span></div></div><div class="mono" style="display:flex;flex-direction:column;gap:6px;font-size:15px;background:#F8F7F4;border-radius:10px;padding:14px 16px">
+<span>F = Σm(2, 4, 5, 6)</span>
+<span>F = ΠM(0, 1, 3, 7)<span style="font-family:Inter,sans-serif;font-size:13px;color:#575A62"> · índices que faltan</span></span>
+</div>
+</div>
+</li><li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">04</span>
+
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Simplificar la suma de minitérminos</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · Se indica la ley de cada línea</span>
+</div>
+
+<div style="display:flex;flex-direction:column"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:11px 0;border-bottom:1px solid #ECEAE4"><span class="mono" style="font-size:15px;">F = X'YZ' + XY'Z' + XY'Z + XYZ'</span><span style="font-size:13px;color:#8A3B07">(Suma de minitérminos)</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:11px 0;border-bottom:1px solid #ECEAE4"><span class="mono" style="font-size:15px;">F = XY'(Z' + Z) + YZ'(X' + X)</span><span style="font-size:13px;color:#8A3B07">(Distributiva)</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:11px 0;border-bottom:1px solid #ECEAE4"><span class="mono" style="font-size:15px;">F = XY'·1 + YZ'·1</span><span style="font-size:13px;color:#8A3B07">(Complemento: A + A' = 1)</span></div><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding:11px 0;border-bottom:1px solid #ECEAE4"><span class="mono" style="font-size:15px;font-weight:600;color:#1D4ED8">F = XY' + YZ'</span><span style="font-size:13px;color:#8A3B07">(Identidad: A·1 = A)</span></div></div><a href="mapa-karnaugh.html" style="font-size:14px;font-weight:500;align-self:flex-start">Comprobar con Mapa de Karnaugh →</a>
+</div>
+</li>
+</ol>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

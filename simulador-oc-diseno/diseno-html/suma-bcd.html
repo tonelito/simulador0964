@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>3.B Suma BCD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nav-link{color:#C9C8C1;text-decoration:none}
+.nav-link:hover{color:#FFFFFF;background:#24262D}
+.card:hover{border-color:#1D4ED8}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{text-align:left;font-weight:600;color:#575A62;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-bottom:1px solid #DCDAD3;background:#F8F7F4;white-space:nowrap}
+table.t td{padding:9px 12px;border-bottom:1px solid #ECEAE4;vertical-align:top}
+table.t tr.hl td{background:#E7EDFB}
+table.t td.num,table.t th.num{text-align:center}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+</style>
+
+</head>
+<body>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F3F2EE;color:#16171B;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif">
+<nav aria-label="Temas del simulador" style="flex:1 1 264px;background:#16171B;color:#E9E8E3;padding:28px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F4F3EF;padding:0 8px"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#1D4ED8"></rect><rect x="8" y="10" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect><rect x="21" y="10" width="7" height="7" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></rect><rect x="8" y="20" width="7" height="7" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></rect><rect x="21" y="20" width="7" height="7" rx="1.5" fill="#F4B26B"></rect></svg><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:600;letter-spacing:-0.01em">Simulador OC</span><span style="font-size:12px;color:#A3A39C">Curso 0964 · paso a paso</span></span></a>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A3A39C;padding:0 12px 8px">Temas</span>
+<a href="index.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5V14H10V10H6v4H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>Todos los ejercicios</a><a href="decimal-a-base.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">01</span><span style="flex:1">Sistemas numéricos</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a><a href="suma-resta-signo.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">02</span><span style="flex:1">Complementos y signo</span><span class="mono" style="font-size:11px;color:#8E8E87">3</span></a><a href="suma-bcd.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;background:#2B2D35;color:#FFFFFF;"><span class="mono" style="font-size:12px;color:#8DB0FF">03</span><span style="flex:1">Códigos binarios</span><span class="mono" style="font-size:11px;color:#8E8E87">5</span></a><div style="display:flex;flex-direction:column;gap:2px;padding:4px 0 8px"><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>Codificar BCD · XS-3 · 2421</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#FFFFFF" aria-current="page"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;background:#F4B26B;flex:none"></span>Suma BCD (+6)</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>Binario ↔ Gray</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>ASCII con paridad</a><a href="#" class="nav-link" style="display:flex;align-items:center;gap:10px;padding:7px 12px 7px 40px;border-radius:6px;font-size:13px;color:#B4B3AC"><span aria-hidden="true" style="width:6px;height:6px;border-radius:2px;border:1px solid #6B6B65;flex:none"></span>Distancia de Hamming</a></div><a href="tabla-de-verdad.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">04</span><span style="flex:1">Lógica y Boole</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a><a href="mapa-karnaugh.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">05</span><span style="flex:1">Canónicas y Karnaugh</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a>
+</div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;padding:32px clamp(16px,4vw,48px) 96px;box-sizing:border-box">
+<div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+<nav aria-label="Ruta" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:#575A62">
+<a href="index.html" style="color:#575A62">Inicio</a><span aria-hidden="true">/</span><span>Códigos binarios</span><span aria-hidden="true">/</span><span style="color:#16171B;font-weight:500">Suma BCD (+6)</span>
+</nav>
+<header style="display:flex;flex-direction:column;gap:10px">
+<span class="mono" style="font-size:12px;letter-spacing:.06em;color:#575A62">3.B · CÓDIGOS BINARIOS · DÍA 2</span>
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">Suma BCD con corrección +6</h1>
+<p style="margin:0;font-size:16px;line-height:1.55;color:#3F4249;max-width:680px;text-wrap:pretty">Suma dos números decimales codificados en BCD 8421. Cada década se suma en binario y se corrige con 0110 cuando el resultado no es un dígito válido.</p>
+</header>
+<section aria-labelledby="datos" style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:20px">
+<h2 id="datos" style="margin:0;font-size:15px;font-weight:600">Datos del ejercicio</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px;align-items:start">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="a" style="font-size:13px;font-weight:600">Sumando A (decimal)</label>
+<input id="a" value="786" style="height:44px;border:1px solid #C9C7BF;border-radius:8px;padding:0 12px;font-size:16px;font-family:'JetBrains Mono',ui-monospace,monospace;background:#FFFFFF;color:#16171B;box-sizing:border-box;width:100%">
+
+</div><div style="display:flex;flex-direction:column;gap:6px">
+<label for="b" style="font-size:13px;font-weight:600">Sumando B (decimal)</label>
+<input id="b" value="459" style="height:44px;border:1px solid #C9C7BF;border-radius:8px;padding:0 12px;font-size:16px;font-family:'JetBrains Mono',ui-monospace,monospace;background:#FFFFFF;color:#16171B;box-sizing:border-box;width:100%">
+
+</div><div style="display:flex;flex-direction:column;gap:6px">
+<label for="cod" style="font-size:13px;font-weight:600">Código</label>
+<select id="cod" style="height:44px;border:1px solid #C9C7BF;border-radius:8px;padding:0 10px;font-size:15px;background:#FFFFFF;color:#16171B;box-sizing:border-box;width:100%"><option selected>BCD 8421</option><option>Exceso-3</option></select>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+<button type="button" style="height:44px;padding:0 20px;border:0;border-radius:8px;background:#1D4ED8;color:#FFFFFF;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer">Resolver paso a paso</button>
+<button type="button" style="height:44px;padding:0 18px;border:1px solid #C9C7BF;border-radius:8px;background:#FFFFFF;color:#16171B;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer">Limpiar</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:16px;border-top:1px solid #ECEAE4">
+<span style="font-size:13px;color:#575A62;margin-right:4px">Ejemplos de la tarea:</span>
+<button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">786 + 459</button><button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">999 + 001</button><button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">8 + 5</button><button type="button" class="mono" style="height:32px;padding:0 12px;border:1px solid #DCDAD3;border-radius:999px;background:#F8F7F4;font-size:12.5px;color:#16171B;cursor:pointer">634 − 287 (XS-3)</button>
+</div>
+</section>
+<section aria-labelledby="resp" style="background:#16171B;color:#F4F3EF;border-radius:14px;padding:24px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 420px">
+<h2 id="resp" style="margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A3A39C">Respuesta</h2>
+<div class="mono" style="font-size:26px;line-height:1.35;font-weight:500;overflow-wrap:anywhere">786 + 459 = 0001 0010 0100 0101<sub style="font-size:.55em">BCD</sub> = 1245₁₀</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span style="font-size:12.5px;padding:5px 10px;border-radius:999px;background:#2B2D35;color:#E9E8E3">3 correcciones</span><span style="font-size:12.5px;padding:5px 10px;border-radius:999px;background:#2B2D35;color:#E9E8E3">Acarreo final = 1</span></div>
+</div>
+<button type="button" style="height:44px;padding:0 18px;border:1px solid #4A4C55;border-radius:8px;background:transparent;color:#F4F3EF;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"></rect><path d="M11 3.5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h.5" fill="none" stroke="currentColor" stroke-width="1.4"></path></svg>Copiar procedimiento</button>
+</section>
+<section aria-labelledby="proc" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+<h2 id="proc" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600">Procedimiento</h2>
+<span style="font-size:13px;color:#575A62">4 pasos</span>
+</div>
+<ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+<li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">01</span>
+<div aria-hidden="true" style="flex:1;width:2px;background:#DCDAD3;margin-top:8px"></div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Codificar cada dígito en BCD 8421</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · Un cuarteto de 4 bits por dígito decimal</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#3F4249;text-wrap:pretty">Se codifica dígito por dígito, sin convertir el número completo a binario.</p>
+<div style="overflow-x:auto;border:1px solid #ECEAE4;border-radius:10px"><table class="t"><thead><tr><th>Operando</th><th>Decimal</th><th>BCD 8421 (un cuarteto por dígito)</th></tr></thead><tbody><tr><td>A</td><td class="mono">786</td><td class="mono">0111 1000 0110</td></tr><tr><td>B</td><td class="mono">459</td><td class="mono">0100 0101 1001</td></tr></tbody></table></div>
+</div>
+</li><li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">02</span>
+<div aria-hidden="true" style="flex:1;width:2px;background:#DCDAD3;margin-top:8px"></div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Sumar década por década</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · Si la suma es > 9 o C<sub>out</sub> = 1, sumar 0110</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#3F4249;text-wrap:pretty">Se empieza por las unidades. El acarreo de cada década corregida entra en la siguiente. Se suma 6 para saltar los 6 estados prohibidos (1010–1111).</p>
+<div style="overflow-x:auto;border:1px solid #ECEAE4;border-radius:10px"><table class="t" style="min-width:860px"><thead><tr><th>Década</th><th>A</th><th>B</th><th class="num">C<sub>in</sub></th><th>Suma binaria</th><th>¿Corregir?</th><th>Corrección</th><th>Dígito BCD</th><th class="num">C<sub>out</sub></th></tr></thead><tbody><tr><td style="font-weight:500">Unidades</td><td class="mono">0110<span style="color:#575A62"> (6)</span></td><td class="mono">1001<span style="color:#575A62"> (9)</span></td><td class="mono num">0</td><td class="mono">1111<span style="color:#575A62"> (15)</span></td><td><span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:3px 8px;border-radius:999px">Sí, &gt; 9</span></td><td class="mono" style="white-space:nowrap">1111 + 0110 = 1 0101</td><td class="mono" style="color:#1D4ED8;font-weight:600">0101<span style="color:#575A62;font-weight:400"> (5)</span></td><td class="mono num">1</td></tr><tr><td style="font-weight:500">Decenas</td><td class="mono">1000<span style="color:#575A62"> (8)</span></td><td class="mono">0101<span style="color:#575A62"> (5)</span></td><td class="mono num">1</td><td class="mono">1110<span style="color:#575A62"> (14)</span></td><td><span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:3px 8px;border-radius:999px">Sí, &gt; 9</span></td><td class="mono" style="white-space:nowrap">1110 + 0110 = 1 0100</td><td class="mono" style="color:#1D4ED8;font-weight:600">0100<span style="color:#575A62;font-weight:400"> (4)</span></td><td class="mono num">1</td></tr><tr><td style="font-weight:500">Centenas</td><td class="mono">0111<span style="color:#575A62"> (7)</span></td><td class="mono">0100<span style="color:#575A62"> (4)</span></td><td class="mono num">1</td><td class="mono">1100<span style="color:#575A62"> (12)</span></td><td><span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:3px 8px;border-radius:999px">Sí, &gt; 9</span></td><td class="mono" style="white-space:nowrap">1100 + 0110 = 1 0010</td><td class="mono" style="color:#1D4ED8;font-weight:600">0010<span style="color:#575A62;font-weight:400"> (2)</span></td><td class="mono num">1</td></tr></tbody></table></div>
+</div>
+</li><li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">03</span>
+<div aria-hidden="true" style="flex:1;width:2px;background:#DCDAD3;margin-top:8px"></div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Ensamblar el resultado</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · El acarreo final forma una década nueva</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#3F4249;text-wrap:pretty">La última década genera acarreo, así que se agrega el cuarteto 0001 a la izquierda.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:18px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px"><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#FFFFFF;border-color:#C9C7BF;color:#16171B;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#FFFFFF;border-color:#C9C7BF;color:#16171B;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#FFFFFF;border-color:#C9C7BF;color:#16171B;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#FCEFDF;border-color:#D9A066;color:#8A3B07;">1</span></span><span style="font-size:12px;color:#575A62">Acarreo final → 1</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px"><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">1</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span></span><span style="font-size:12px;color:#575A62">Centenas → 2</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px"><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">1</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span></span><span style="font-size:12px;color:#575A62">Decenas → 4</span></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px"><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">1</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">0</span><span class="mono" style="width:26px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid;border-radius:5px;font-size:16px;font-weight:500;background:#E7EDFB;border-color:#9DB6EE;color:#1D4ED8;">1</span></span><span style="font-size:12px;color:#575A62">Unidades → 5</span></div>
+</div>
+</div>
+</li><li style="display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="mono" style="width:36px;height:36px;border-radius:8px;background:#E7EDFB;color:#1D4ED8;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">04</span>
+
+</div>
+<div style="background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px;min-width:0">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px">
+<h3 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600">Verificación</h3>
+<span style="font-size:12px;font-weight:600;color:#8A3B07;background:#FCEFDF;padding:5px 10px;border-radius:999px">Regla · Decodificar cada cuarteto</span>
+</div>
+
+<div class="mono" style="display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.6;background:#F8F7F4;border-radius:10px;padding:16px 18px">
+<span>0001 0010 0100 0101 → 1 · 2 · 4 · 5 = 1245</span>
+<span style="color:#15803D">786 + 459 = 1245₁₀ ✓ · ningún cuarteto del resultado es inválido (1010–1111)</span>
+</div>
+</div>
+</li>
+</ol>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>

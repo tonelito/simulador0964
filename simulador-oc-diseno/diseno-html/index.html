@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador OC · Inicio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F3F2EE}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nav-link{color:#C9C8C1;text-decoration:none}
+.nav-link:hover{color:#FFFFFF;background:#24262D}
+.card:hover{border-color:#1D4ED8}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+table.t th{text-align:left;font-weight:600;color:#575A62;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:9px 12px;border-bottom:1px solid #DCDAD3;background:#F8F7F4;white-space:nowrap}
+table.t td{padding:9px 12px;border-bottom:1px solid #ECEAE4;vertical-align:top}
+table.t tr.hl td{background:#E7EDFB}
+table.t td.num,table.t th.num{text-align:center}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #1D4ED8;outline-offset:2px}
+</style>
+
+</head>
+<body>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;background:#F3F2EE;color:#16171B;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif">
+<nav aria-label="Temas del simulador" style="flex:1 1 264px;background:#16171B;color:#E9E8E3;padding:28px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+<a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F4F3EF;padding:0 8px"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="8" fill="#1D4ED8"></rect><rect x="8" y="10" width="7" height="7" rx="1.5" fill="#FFFFFF"></rect><rect x="21" y="10" width="7" height="7" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></rect><rect x="8" y="20" width="7" height="7" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.6"></rect><rect x="21" y="20" width="7" height="7" rx="1.5" fill="#F4B26B"></rect></svg><span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:600;letter-spacing:-0.01em">Simulador OC</span><span style="font-size:12px;color:#A3A39C">Curso 0964 · paso a paso</span></span></a>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#A3A39C;padding:0 12px 8px">Temas</span>
+<a href="index.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;background:#2B2D35;color:#FFFFFF;" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5V14H10V10H6v4H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>Todos los ejercicios</a><a href="decimal-a-base.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">01</span><span style="flex:1">Sistemas numéricos</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a><a href="suma-resta-signo.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">02</span><span style="flex:1">Complementos y signo</span><span class="mono" style="font-size:11px;color:#8E8E87">3</span></a><a href="suma-bcd.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">03</span><span style="flex:1">Códigos binarios</span><span class="mono" style="font-size:11px;color:#8E8E87">5</span></a><a href="tabla-de-verdad.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">04</span><span style="flex:1">Lógica y Boole</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a><a href="mapa-karnaugh.html" class="nav-link" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:500;"><span class="mono" style="font-size:12px;color:#8E8E87">05</span><span style="flex:1">Canónicas y Karnaugh</span><span class="mono" style="font-size:11px;color:#8E8E87">4</span></a>
+</div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;padding:32px clamp(16px,4vw,48px) 96px;box-sizing:border-box">
+<div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+<header style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
+<span class="mono" style="font-size:12px;letter-spacing:.06em;color:#575A62">ORGANIZACIÓN COMPUTACIONAL 0964 · UNIDAD 1</span>
+<h1 style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:48px;line-height:1.05;font-weight:600;letter-spacing:-0.02em">¿Qué ejercicio quieres resolver?</h1>
+<p style="margin:0;font-size:17px;line-height:1.55;color:#3F4249;max-width:640px;text-wrap:pretty">Elige un tema y el tipo de ejercicio. Cada solución deja constancia de todo el procedimiento y nombra la regla aplicada en cada paso.</p>
+</header>
+<div role="group" aria-label="Filtrar por tema" style="display:flex;flex-wrap:wrap;gap:8px">
+<button type="button" aria-pressed="true" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #16171B;background:#16171B;color:#FFFFFF;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Todos</button><button type="button" aria-pressed="false" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#16171B;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Sistemas numéricos</button><button type="button" aria-pressed="false" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#16171B;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Complementos y signo</button><button type="button" aria-pressed="false" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#16171B;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Códigos binarios</button><button type="button" aria-pressed="false" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#16171B;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Lógica y Boole</button><button type="button" aria-pressed="false" style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #C9C7BF;background:#FFFFFF;color:#16171B;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">Canónicas y Karnaugh</button>
+</div>
+<section aria-labelledby="tema01" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<span class="mono" style="font-size:15px;font-weight:600;color:#1D4ED8">01</span>
+<h2 id="tema01" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Sistemas numéricos</h2>
+<span style="font-size:13px;color:#575A62">Día 1 · Tarea #1 · 4 tipos</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px">
+<a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">1.A</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Base r → decimal</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Expansión polinomial Σ dᵢ·rⁱ con potencias positivas y negativas, en cualquier base de 2 a 36.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">7354.264₈ → 3820.3515625₁₀</span>
+</a><a href="decimal-a-base.html" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">1.B</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Decimal → base r</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Divisiones sucesivas para la parte entera y multiplicaciones sucesivas para la fracción, con precisión elegida.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">683.8125₁₀ → 1010101011.1101₂</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">1.C</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Agrupamiento 2 ↔ 8 ↔ 16</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Grupos de 3 o 4 bits desde el punto, con relleno de ceros a la izquierda y a la derecha.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">6543.725₈ → D63.EA8₁₆</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">1.D</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Base r → base s</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Cualquier par de bases: pasa por base 10, o por binario cuando ambas son potencias de 2.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">4321.342₅ → base 12</span>
+</a>
+</div>
+</section><section aria-labelledby="tema02" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<span class="mono" style="font-size:15px;font-weight:600;color:#1D4ED8">02</span>
+<h2 id="tema02" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Complementos y signo</h2>
+<span style="font-size:13px;color:#575A62">Día 2 · Tarea #2 · 3 tipos</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px">
+<a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">2.A</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Complemento r − 1 y r</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">En cualquier base, respetando los n dígitos enteros y m fraccionarios del número.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">00489.070₁₀ → C₉ 99510.929 · C₁₀ 99510.930</span>
+</a><a href="suma-resta-signo.html" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">2.B</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Suma y resta con signo</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">En n bits con C2 o C1: acarreos por columna, end-around carry y detección de overflow.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">(+47) − (+98), 8 bits → −51₁₀</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">2.C</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Interpretar patrón de bits</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Valor sin signo, signo-magnitud, C1 y C2 de un mismo patrón, más el rango de n bits.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">10011011₂ → 155 · −27 · −100 · −101</span>
+</a>
+</div>
+</section><section aria-labelledby="tema03" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<span class="mono" style="font-size:15px;font-weight:600;color:#1D4ED8">03</span>
+<h2 id="tema03" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Códigos binarios</h2>
+<span style="font-size:13px;color:#575A62">Día 2 · Tarea #2 · 5 tipos</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px">
+<a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">3.A</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Codificar BCD · XS-3 · 2421</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Codifica un decimal en los tres códigos o valida una trama BCD marcando los cuartetos ilegales.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">947.58₁₀ → 1001 0100 0111.0101 1000</span>
+</a><a href="suma-bcd.html" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">3.B</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Suma BCD (+6)</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Suma década por década y aplica la corrección 0110 cuando la suma pasa de 9 o hay acarreo.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">786 + 459 → 0001 0010 0100 0101</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">3.C</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Binario ↔ Gray</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Conversión bit a bit con XOR en ambos sentidos, mostrando cada compuerta.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">10110110₂ → 11101101 Gray</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">3.D</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">ASCII con paridad</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Codifica una cadena en ASCII de 7 bits y añade el bit de paridad par o impar.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">"IA26" par → C9 41 B2 36₁₆</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">3.E</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Distancia de Hamming</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">XOR entre dos palabras y conteo de los bits que difieren.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">10110100 ⊕ 11100111 → d = 4</span>
+</a>
+</div>
+</section><section aria-labelledby="tema04" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<span class="mono" style="font-size:15px;font-weight:600;color:#1D4ED8">04</span>
+<h2 id="tema04" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Lógica y Boole</h2>
+<span style="font-size:13px;color:#575A62">Día 3 · Tarea #3 · 4 tipos</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px">
+<a href="tabla-de-verdad.html" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">4.A</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Tabla de verdad</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Evalúa una expresión con columnas intermedias para cada subexpresión y obtiene Σm y ΠM.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">((X' + Y) ⊕ YZ')' → Σm(2,4,5,6)</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">4.B</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Simplificación algebraica</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Reduce paso a paso indicando la ley usada en cada línea: absorción, distributiva, De Morgan…</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">A'BC + AB'C + ABC' + ABC → AB + BC + AC</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">4.C</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">De Morgan, F' y dual</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Rompe negaciones compuestas y obtiene el complemento y el dual de una función.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">X(Y' + Z) + X'YZ' → F' y Fᴰ</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">4.D</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Solo NAND / solo NOR</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Convierte una SOP a NAND-NAND o una POS a NOR-NOR y cuenta las compuertas.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">AB + BC + AC → NAND-NAND</span>
+</a>
+</div>
+</section><section aria-labelledby="tema05" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<span class="mono" style="font-size:15px;font-weight:600;color:#1D4ED8">05</span>
+<h2 id="tema05" style="margin:0;font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:600;letter-spacing:-0.01em">Canónicas y Karnaugh</h2>
+<span style="font-size:13px;color:#575A62">Día 4 · Tarea #4 · 4 tipos</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px">
+<a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">5.A</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Formas canónicas Σm / ΠM</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">De una expresión o tabla a minitérminos y maxitérminos, con la tabla de verdad de respaldo.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">A'B + BC' + AC → Σm(2,3,5,6,7)</span>
+</a><a href="mapa-karnaugh.html" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">5.B</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Mapa K de 2 a 4 variables</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">SOP y POS mínimas con orden Gray, implicantes primos, esenciales y condiciones don't care.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">Σm(0,1,2,5,8,9,10) → B'C' + B'D' + A'C'D</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">5.C</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Mapa K de 5 variables</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Dos capas A = 0 y A = 1 con adyacencia entre capas y don't care.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">Σm(1,5,7,13,15,…) + d(0,4,16,20)</span>
+</a><a href="#" class="card" style="display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFFFF;border:1px solid #DCDAD3;border-radius:14px;text-decoration:none;color:#16171B;box-sizing:border-box;min-height:200px">
+<span class="mono" style="font-size:12px;color:#575A62">5.D</span>
+<span style="font-family:'Space Grotesk',Inter,sans-serif;font-size:19px;font-weight:600;line-height:1.25">Quine-McCluskey</span>
+<span style="font-size:14px;line-height:1.5;color:#575A62;text-wrap:pretty">Agrupa por peso, empareja términos que difieren en 1 bit y resuelve la tabla de cobertura.</span>
+<span class="mono" style="margin-top:auto;font-size:12.5px;line-height:1.45;background:#F3F2EE;border-radius:8px;padding:8px 10px;color:#16171B;overflow-wrap:anywhere">Σm(0,1,2,5,6,7,8,9,10,14)</span>
+</a>
+</div>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>
